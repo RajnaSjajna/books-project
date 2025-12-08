@@ -1,0 +1,6 @@
+CREATE DATABASE books;
+
+CREATE USER books_admin WITH PASSWORD '12345';
+
+GRANT ALL PRIVILEGES ON DATABASE books TO books_admin;
+
