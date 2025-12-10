@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout, greeting } = useContext(AuthContext);
 
   return (
     <nav className="backdrop-blur-md bg-white/60 border-b border-gray-200 sticky top-0 z-50">
@@ -19,8 +19,12 @@ export default function Navbar() {
 
           {user ? (
             <>
-              <Link to="/profile" className="hover:text-indigo-600 transition">
-                Profile
+              {/* PROMJENA OVDJE: Profile -> greeting */}
+              <Link 
+                to="/profile" 
+                className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700 transition font-medium shadow-md hover:shadow-lg"
+              >
+                {greeting}
               </Link>
               <button 
                 onClick={logout}

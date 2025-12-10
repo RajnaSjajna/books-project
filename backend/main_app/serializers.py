@@ -6,9 +6,17 @@ from .models import Book, Comment, Rating, UserProfile, ReadBook
 # User serializers
 # --------------------------
 class UserSerializer(serializers.ModelSerializer):
+    # OVO JE SERIALIZER ZA DJANGO USER MODEL
+    greeting = serializers.SerializerMethodField()
+    
     class Meta:
-        model = User
-        fields = ("id", "username", "email")
+        model = User  # OVO JE BITNO: koristi User model, ne UserProfile
+        fields = ("id", "username", "email", "first_name", "last_name", "greeting")
+    
+    # DODAJTE OVU METODU:
+    def get_greeting(self, obj):
+        name = obj.first_name if obj.first_name else obj.username
+        return f"Hi, {name}"
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=True)
@@ -75,9 +83,30 @@ class ReadBookSerializer(serializers.ModelSerializer):
 # UserProfile serializer
 # --------------------------
 class UserProfileSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
-    read_books = ReadBookSerializer(source="readbook_set", many=True, read_only=True)
-
+    # greeting treba biti read_only=True
+    greeting = serializers.SerializerMethodField(read_only=True)
+    
+    # Dodajte ova polja za ažuriranje
+    first_name = serializers.CharField(source='user.first_name', required=False)
+    email = serializers.CharField(source='user.email', required=False)
+    
     class Meta:
         model = UserProfile
-        fields = ("user", "read_books", "font", "font_size", "theme")
+        fields = ['first_name', 'email', 'theme', 'font_size', 'greeting']
+        read_only_fields = ['greeting']  # OVO JE VAŽNO
+    
+    def update(self, instance, validated_data):
+        # Ažuriraj User polja
+        user_data = validated_data.pop('user', {})
+        if user_data:
+            user = instance.user
+            for attr, value in user_data.items():
+                setattr(user, attr, value)
+            user.save()
+        
+        # Ažuriraj UserProfile polja
+        return super().update(instance, validated_data)
+    
+    def get_greeting(self, obj):
+        name = obj.user.first_name if obj.user.first_name else obj.user.username
+        return f"Hi, {name}"

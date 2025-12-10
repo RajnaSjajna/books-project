@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import BookViewSet, RegisterView, MeProfileView, Home
+from .views import BookViewSet, RegisterView, MeProfileView, Home,Book
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 
@@ -23,4 +23,5 @@ urlpatterns = [
 
     # user profile
     path('profile/me/', MeProfileView.as_view(), name='profile-me'),
+    
 ]

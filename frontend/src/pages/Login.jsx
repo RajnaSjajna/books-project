@@ -5,51 +5,42 @@ import { useNavigate } from "react-router-dom";
 export default function Login() {
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
-  const [data, setData] = useState({ username: "", password: "" });
+  const [credentials, setCredentials] = useState({ username: "", password: "" });
 
-  const submit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const ok = await login(data.username, data.password);
-    if (ok) navigate("/profile");
+    const success = await login(credentials.username, credentials.password);
+    if (success) navigate("/profile");
   };
 
   return (
-    <div className="flex justify-center mt-20 px-4">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg border border-gray-100">
-        
-        <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-          Welcome Back
-        </h2>
+    <div className="max-w-md mx-auto mt-16 bg-white shadow-md p-6 rounded-lg">
+      <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
 
-        <form onSubmit={submit} className="flex flex-col gap-5">
-          
-          <input
-            className="border border-gray-300 rounded-lg px-4 py-2.5 
-                       focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 
-                       transition outline-none"
-            placeholder="Username"
-            value={data.username}
-            onChange={(e) => setData({ ...data, username: e.target.value })}
-          />
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <input
+          type="text"
+          placeholder="Username"
+          value={credentials.username}
+          onChange={e => setCredentials({ ...credentials, username: e.target.value })}
+          className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
 
-          <input
-            type="password"
-            className="border border-gray-300 rounded-lg px-4 py-2.5 
-                       focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 
-                       transition outline-none"
-            placeholder="Password"
-            value={data.password}
-            onChange={(e) => setData({ ...data, password: e.target.value })}
-          />
+        <input
+          type="password"
+          placeholder="Password"
+          value={credentials.password}
+          onChange={e => setCredentials({ ...credentials, password: e.target.value })}
+          className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
 
-          <button
-            className="bg-indigo-600 text-white py-3 rounded-lg font-medium 
-                       hover:bg-indigo-500 transition shadow"
-          >
-            Login
-          </button>
-        </form>
-      </div>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition-colors"
+        >
+          Login
+        </button>
+      </form>
     </div>
   );
 }

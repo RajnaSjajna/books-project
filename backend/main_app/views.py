@@ -101,7 +101,8 @@ class MeProfileView(APIView):
     def get(self, request):
         profile = get_object_or_404(UserProfile, user=request.user)
         serializer = UserProfileSerializer(profile)
-        return Response(serializer.data)
+        response_data = serializer.data
+        return Response(response_data)
 
     def patch(self, request):
         profile = get_object_or_404(UserProfile, user=request.user)
