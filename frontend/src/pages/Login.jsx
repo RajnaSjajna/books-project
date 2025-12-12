@@ -14,7 +14,7 @@ export default function Login() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-16 bg-white shadow-md p-6 rounded-lg">
+    <div className="max-w-md mx-auto mt-16 bg-amber-150 shadow-md p-6 rounded-lg">
       <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
