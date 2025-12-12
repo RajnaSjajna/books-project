@@ -51,7 +51,7 @@ class Rating(models.Model):
 # --------------------------
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
-    first_name = models.CharField(max_length=50,null=True)
+    first_name = models.CharField(max_length=50)
     bio = models.TextField(blank=True, null=True)
     read_books = models.ManyToManyField(
         Book, through='ReadBook', blank=True
